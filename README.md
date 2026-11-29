@@ -58,3 +58,54 @@
    - 原有已闭合纯初等储备：**（1）$r_2(n)\le 4\tau(n) \to R_4\le 12D$**、**（2）免积分素数分层 $E_{4,X^3}\le 28^{4r}N^4$**、**（3）$\mathcal Q_{\text{overlap}}(V)\le 60 N^5$ + 定理 D 有限求和版**、以及 **（4）定理 A1 近距离跨边配对 $E_4^{\text{near}}\ll M^\varepsilon N^{6-\sigma}$**。
 3. **数值搜索更新规则（如重启 $J_{\text{mix}}$ 退火）**：在原有反短区间/反光滑过滤基础上，必须补充剩余类过滤 $\max_{q\ge 2,\,r}|A\cap(r+q\mathbb Z)|\le 19$（实测仅检查素数 $p\le 53$ 即可），以防退火逃逸至 $31[1,31]\cup\{1024\}$ 这类仍具 $J_{\text{mix}}=0.2281$ 的缩放短区间核心。
 3. **关注社区动态**：定期查收 GitHub Discussion [`#5737`](https://github.com/CGandGameEngineLearner/goldbach-proofs/discussions/5737) 与 [`#5542`](https://github.com/CGandGameEngineLearner/goldbach-proofs/discussions/5542) 后续其他高阶模型或研究者的回复。
+
+
+---
+
+# 三次多项式八阶矩攻关第 13–19 轮及阿特拉斯点拨归档增量
+
+**更新时间**：2026-11-30  
+**目标命题**：`L-goldbach-polynomial-eighth-moment-support`（实时状态 762 分，`active_claims=1`）  
+**当前深层残差**：`L-goldbach-cut-5b31165ddb202c44682a5942`（290 分，`depth=8`，`takes_cuts=false / cuts_closed`，`active_claims=1`）
+
+---
+
+## 一、第 13–19 轮核心数学进展与排雷清单（均已交叉审稿核验）
+
+| 轮次 | 核心推进与严格定理 | 核心公式 / 结论 | 状态与边界 |
+|---|---|---|---|
+| **第 13 轮** | 任意种子闭包无条件 $m^5$ 上界；高能量提取严格 $B_4$ 字典 | 二分图双计数得 $\|\mathscr C_M(B)\|\ll_\varepsilon M^\varepsilon m^5$；小四重和集 $\|4U\|\le m^{7/3-\rho}\implies m^{7/2-3\rho/2}$ | 严格成立（$k=4$ 依赖第 14 轮补齐） |
+| **第 14 轮** | **双关系污染消元定理（定理 1）**；**自适应严格 $B_4$ 自举递推（定理 3）** | 彻底免除行列式依赖，$E_{\mathrm{polluted}}\ll_\varepsilon M^\varepsilon N^5$；$s_{\mathrm{new}} = 1-\frac{2\gamma}{7}+\frac{3s}{4}(1-\frac{\gamma}{7})$，得 $\gamma_{\mathrm{boot}}=\frac{21}{11}$ | 严格成立；同时构造 Reed–Solomon 模型证伪纯组合双计数 |
+| **第 15 轮** | **变动有效模数闭包界（定理 2）**；Hua 局部矩 + CRT 提升；**平移轨道瞬时平均界** | $Q_{\mathrm{eff}}=\frac{g^3}{\gcd(g,x)^2}\ge cM$ 给 $r=4,5,6,7$ 指数 $29/8, 14/5, 11/6, 1$；瞬时平均 $\mathbb E_t K_{\mathrm{tr}}(t)\ll_\varepsilon m^{7/3+\varepsilon}$ | 严格成立；证明整体互素大尺度线性闭包 $\ge m/7$（定理 1） |
+| **第 16 轮** | **否证 $21/11$ 统一猜想**；碰撞保持提取；**中心化比较矩阵 $H_{\mathrm{irr}}$ 频域逆定理** | 用 [Wooley 2015](https://www.math.purdue.edu/~twooley/publ/20150506sum3cub2.pdf) + [Hughes–Wooley 2019](https://arxiv.org/abs/1911.12262) 构造 $\|\mathscr C_M^{\mathrm{hard}}(B)\|\ge m^{49/23-o(1)}$；压出核心 $C_\eta$（$\|H_{\mathrm{deg}}\|_{\mathrm{op}}\ll M^\varepsilon N^2$） | 严格成立；将主攻转为闭包能量 $E_{4,\mathrm{res}}(X)\ll m^{21-\rho}$ 或 $\|PH_{\mathrm{irr}}P\|_{\mathrm{op}}\ll N^{3-\tau}$ |
+| **第 17 轮** | 归约至**无重数四种子交集 $\|W(B)\cap V_M\|\ll M^\varepsilon m^{4-\delta}$**；2 种子/2 弦有效模数；形式超收缩 | 2 种子/2 弦给出 $N^{23/8}, N^{5/2}$；低本原复杂度 $\mathcal V(T)\le m^{6-\xi}\implies m^{4-\xi/2}$；$E_{4,\mathrm{res}}^{\|c\|_0\le 11}\ll M^\varepsilon m^{83/4}$ | 严格成立 |
+| **第 18 轮** | 低有理因子比例界；有理端点图刚性；$p\ge 11$ 立方差满射；弦投影界；**富平移逆定理** | 比例界 $m^2R^2+m^3R$；弦投影 $m^2L+m^3\sqrt L$；随机完美匹配证伪纯组合 $\|C\|\ll m^3$；富平移 $\mathcal J(A,C)\ll N^{4-\rho}$ | 严格成立；彻底绕开丢弃立方属性的纯组合路径 |
+| **阿特拉斯点拨** | **全尺度小三重集界**；Bohr 覆盖下界；**$Q=\lceil N^{1/3}\rceil$ 两步直达 $N^5$ 递推** | $E_{4,P}(A)\ll_\varepsilon M^\varepsilon N^4 \min(\|A+A-A\|,\|AA/A\|)^{3/2}$；$B_Q(A)\ll M^\varepsilon N^4 \implies 6 \mapsto 16/3 \mapsto 5$ | **全盘新主干**：全尺度适用、不依赖 $M\asymp N^2$、直接绕开 7 项闭包与 $m^{49/23}$ 反例 |
+| **第 19 轮** | **部分对角项全结算**；**自洽差分/四投影能量界（定理 1 & 3）**；总跨度界；低差分比例界 | $B_Q^{(4)}\le N^4, B_Q^{(3)}=0, B_Q^{(2)}\ll M^\varepsilon N^{11/3}, B_Q^{(1)}\ll M^\varepsilon N^{13/3}$；$\mathcal E(r)\ll_\varepsilon M^\varepsilon(LS^2+S_{\mathrm{out}}^3)$；三重集门槛推至 $N^{5/3-\sigma}$；$\operatorname{ht}(h_i/h_j)\le N^{2/3}\implies N^{14/3}$ | 仅剩度数一加权交叉项 $\mathfrak D_{\mathrm{one}}=\sum_{d(h,v)=1}(r*r)(v)$（或等价地打破 $\|r*r\|_2^2\asymp S^3$） |
+
+---
+
+## 二、沙盒新增数值实验锚点（`g++ -O3` + `__int128_t`）
+
+1. **严格 $B_4$ 字典七项闭包退火探针**（`b4_closure_probe.rs` / `b4_closure_probe.cpp`）：
+   - 纯大尺度随机严格 $B_4$：`m=10..16` 全 `0`，`m=20` 仅 `1`（$\gamma_{B_4}=0.2314$）。
+   - `5-smooth` 贪心严格 $B_4$ + SA：`m=10 -> 6 (0.8451)`，`m=12 -> 18 (1.1849)`，`m=16 -> 51 (1.4251, J_B4=0.003113)`，`m=20 -> 101 (1.5439 < 21/11, J_B4=0.002823)`，`max_r=4`，`shared3_pairs=1055/5050`；且全部种子集中在 $[1, 180]$（小高度区）。
+2. **第 15 轮分类与第 16 轮闭包能量**（`classify_b4_targets.cpp` / `round16_verify.cpp`）：
+   - `m=20` 的 `101` 个目标中 `100/101` 为瞬时恢复（仅 `1` 个平移稳定），且闭包残差能量 $\xi_{\mathrm{CE}}=6.667 \ll 21$（$J_{\mathrm{CE}}=2.25\times 10^{-19}$）。
+3. **150 万独立频率样本纯外主弧 `r_minor` 无偏三阶谱迹**（`spectral_trace_probe.cpp`，40,000 互异三元组）：
+   - `ShortInt_32` ($N=32, M=1024$)：`T2_hat=1216.66`, `T3_hat=2839.18`, $\Theta(\nu)=0.06690 = 2.141\,M^{-0.5}$；
+   - `5Smooth_32` ($N=32, M=1024$)：`T2_hat=1145.96`, `T3_hat=1894.84`, $\Theta(\nu)=0.04884 = 1.563\,M^{-0.5}$；
+   - `ShortInt_24` ($N=24, M=576$)：`T2_hat=637.51`, `T3_hat=1068.69`, $\Theta(\nu)=0.06639 = 1.593\,M^{-0.5}$。
+4. **四种子立方差命中率 $J_{\mathrm{diff}}(B)$**（`j_diff_probe.cpp`，Pollard-Rho）：
+   - `m=10: 32/1260 (0.0254)`, `m=12: 134/2970 (0.0451)`, `m=16: 532/10920 (0.0487)`, `m=20: 1024/29070 (0.0352, exp=2.3141 << 4)`。
+5. **阿特拉斯四不同块弦差碰撞 $B_Q(A)/N^4$**（`bq_probe.cpp`）：
+   - `ShortInt` ($N=64, Q=4$)：`B_Q/N^4=0.1555`，全非零 `B_Q_all_nz/N^4=0.0395`；
+   - `ShortInt` ($N=125, Q=5$)：`B_Q/N^4=0.3267`，全非零 `B_Q_all_nz/N^4=0.0999`；
+   - `5Smooth` ($N=125, Q=5$)：`B_Q/N^4=0.1942`，全非零 `B_Q_all_nz/N^4=0.00014`。
+
+---
+
+## 三、待提交 / 待编译 Lean 4 工程文件
+
+- `Cut5b31165d.lean`：针对 `L-goldbach-cut-5b31165ddb202c44682a5942` 精确冻结陈述的 2 对 2 多项式值碰撞二分切分（`CHILD 1` / `CHILD 2` 各 1524 字符，零禁用词，无 `open Classical`）。
+- `lean/Child1Proof.lean`：`CHILD 1` 完整无 `sorry` Lean 4 证明草稿（待本地 `lake build` 实编验证）。
