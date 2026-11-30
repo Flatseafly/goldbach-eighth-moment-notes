@@ -5,7 +5,7 @@ namespace Conjectures.Cuts.Cut5b31165dChild1
 open Finset Polynomial
 open scoped BigOperators
 
-private def differencePolynomial (P : Polynomial ℤ) (h u : ℤ) : Polynomial ℤ :=
+private noncomputable def differencePolynomial (P : Polynomial ℤ) (h u : ℤ) : Polynomial ℤ :=
   P.taylor h - P - Polynomial.C u
 
 private theorem differencePolynomial_ne_zero (P : Polynomial ℤ) (h u : ℤ)
@@ -318,8 +318,8 @@ private theorem sum_fin4_split (f : Fin 4 → ℤ) {i j : Fin 4} (hij : i ≠ j)
   all_goals
     try exact absurd rfl hij
   all_goals
-    simp only [Fin.sum_univ_four, pairOther]
-    ring
+    simp [Fin.sum_univ_four, pairOther, Fin.ext_iff]
+  all_goals ring
 
 private theorem fin4_ext_of_pair {u v : Fin 4 → ℕ} {i j : Fin 4} (hij : i ≠ j)
     (hi : u i = v i) (hj : u j = v j)
@@ -380,10 +380,14 @@ private theorem e2_bound (P : Polynomial ℤ) (hdeg : P.natDegree = 3)
         Finset.mem_product.mpr ⟨Finset.mem_filter.mpr ⟨ha1, he1⟩,
           Finset.mem_filter.mpr ⟨ha2, he2⟩⟩⟩
     have hinj : Set.InjOn fz (↑E2_z : Set ((ℕ × ℕ) × (ℕ × ℕ))) := by
-      intro q₁ _ q₂ _ h
-      have h1 := congrArg Sigma.fst h
-      have h2 : (q₁.1.1, q₁.1.2) = (q₂.1.1, q₂.1.2) := eq_of_heq (Sigma.ext_iff.mp h).2
-      exact Prod.ext h2 h1
+      intro ⟨⟨a1, a2⟩, ⟨b1, b2⟩⟩ _ ⟨⟨a1', a2'⟩, ⟨b1', b2'⟩⟩ _ h
+      simp only [fz, Sigma.mk.inj_iff] at h
+      rcases h with ⟨h1, h2⟩
+      injection h1 with hb1 hb2
+      have h2' := eq_of_heq h2
+      injection h2' with ha1 ha2
+      subst ha1; subst ha2; subst hb1; subst hb2
+      rfl
     have hle : E2_z.card ≤ Bz.card := Finset.card_le_card_of_injOn fz hmaps hinj
     have hBz : Bz.card ≤ 9 * A.card ^ 2 := by
       rw [Finset.card_sigma]
@@ -420,11 +424,14 @@ private theorem e2_bound (P : Polynomial ℤ) (hdeg : P.natDegree = 3)
         Finset.mem_filter.mpr ⟨Finset.mem_product.mpr ⟨ha2, hb2⟩, ?_⟩⟩
       linarith
     have hinj : Set.InjOn fnz (↑E2_nz : Set ((ℕ × ℕ) × (ℕ × ℕ))) := by
-      intro q₁ _ q₂ _ h
-      have h1 := congrArg Sigma.fst h
-      have h2 : (q₁.1.2, q₁.2.2) = (q₂.1.2, q₂.2.2) := eq_of_heq (Sigma.ext_iff.mp h).2
-      exact Prod.ext (Prod.ext (congrArg Prod.fst h1) (congrArg Prod.fst h2))
-        (Prod.ext (congrArg Prod.snd h1) (congrArg Prod.snd h2))
+      intro ⟨⟨a1, a2⟩, ⟨b1, b2⟩⟩ _ ⟨⟨a1', a2'⟩, ⟨b1', b2'⟩⟩ _ h
+      simp only [fnz, Sigma.mk.inj_iff] at h
+      rcases h with ⟨h1, h2⟩
+      injection h1 with ha1 hb1
+      have h2' := eq_of_heq h2
+      injection h2' with ha2 hb2
+      subst ha1; subst hb1; subst ha2; subst hb2
+      rfl
     have hle : E2_nz.card ≤ Bnz.card := Finset.card_le_card_of_injOn fnz hmaps hinj
     have hBnz : (Bnz.card : ℝ) ≤ (6 * Cd * Kcoef ^ δ) * (M : ℝ) ^ (ε / 2) * (A.card : ℝ) ^ 2 := by
       rw [Finset.card_sigma, Nat.cast_sum]
@@ -450,7 +457,7 @@ private theorem e2_bound (P : Polynomial ℤ) (hdeg : P.natDegree = 3)
             have b2 := eval_le_of_mem_Icc P M (by omega) A hA hu2
             have hd_abs : (d.natAbs : ℝ) ≤ Kcoef * (M : ℝ) ^ 3 := by
               have hcast : (d.natAbs : ℝ) = |(d : ℝ)| := by
-                rw [← Int.cast_abs, Int.abs_eq_natAbs]
+                rw [← Int.cast_abs, Int.abs_eq_natAbs]; rfl
               rw [hcast]
               dsimp [d, Kcoef]
               rw [Int.cast_sub]
@@ -468,13 +475,16 @@ private theorem e2_bound (P : Polynomial ℤ) (hdeg : P.natDegree = 3)
               have h1 := Real.rpow_le_rpow (Nat.cast_nonneg d.natAbs) hd_abs hδ.le
               rw [Real.mul_rpow (by linarith) (by positivity),
                 ← Real.rpow_natCast (M : ℝ) 3, ← Real.rpow_mul (by positivity)] at h1
-              have hexp : (3 : ℝ) * δ = ε / 2 := by dsimp [δ]; ring
+              have hexp : ((3 : ℕ) : ℝ) * δ = ε / 2 := by norm_num [δ]; ring
               rwa [hexp] at h1
             calc
+              (((A ×ˢ A).filter (fun p =>
+                  P.eval (p.2 : ℤ) - P.eval (p.1 : ℤ) = P.eval (u.1 : ℤ) - P.eval (u.2 : ℤ))).card : ℝ)
+                ≤ 6 * (d.natAbs.divisors.card : ℝ) := hcR
               _ ≤ 6 * (Cd * (d.natAbs : ℝ) ^ δ) := mul_le_mul_of_nonneg_left hd_div (by norm_num)
               _ ≤ 6 * (Cd * (Kcoef ^ δ * (M : ℝ) ^ (ε / 2))) :=
                   mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hpow_le hCd.le) (by norm_num)
-              _ = _ := by ring
+              _ = (6 * Cd * Kcoef ^ δ) * (M : ℝ) ^ (ε / 2) := by ring
         _ = (A2nz.card : ℝ) * ((6 * Cd * Kcoef ^ δ) * (M : ℝ) ^ (ε / 2)) := by
             rw [Finset.sum_const, nsmul_eq_mul]
         _ ≤ (A.card : ℝ) ^ 2 * ((6 * Cd * Kcoef ^ δ) * (M : ℝ) ^ (ε / 2)) := by
@@ -490,9 +500,8 @@ private theorem e2_bound (P : Polynomial ℤ) (hdeg : P.natDegree = 3)
     (E2.card : ℝ) ≤ 9 * (A.card : ℝ) ^ 2 + (6 * Cd * Kcoef ^ δ) * (M : ℝ) ^ (ε / 2) * (A.card : ℝ) ^ 2 :=
       hE2.trans (add_le_add hz_bd hnz_bd)
     _ ≤ 9 * (M : ℝ) ^ (ε / 2) * (A.card : ℝ) ^ 2 + (6 * Cd * Kcoef ^ δ) * (M : ℝ) ^ (ε / 2) * (A.card : ℝ) ^ 2 := by
-      apply add_le_add_right
-      have h9 : 9 * (A.card : ℝ) ^ 2 ≤ 9 * ((M : ℝ) ^ (ε / 2) * (A.card : ℝ) ^ 2) :=
-        mul_le_mul_of_nonneg_left (le_mul_of_one_le_left (by positivity) hMε2) (by norm_num)
+      have h9 : 9 * (A.card : ℝ) ^ 2 ≤ 9 * (M : ℝ) ^ (ε / 2) * (A.card : ℝ) ^ 2 := by
+        nlinarith [hMε2, sq_nonneg (A.card : ℝ)]
       linarith
     _ = C * (M : ℝ) ^ (ε / 2) * (A.card : ℝ) ^ 2 := by dsimp [C]; ring
 
@@ -562,7 +571,7 @@ theorem child1 :
            Finset.mem_product.mpr ⟨hmem2 r2.1, hmem2 r2.2⟩⟩, hpeq2⟩
       exact Finset.mem_product.mpr ⟨hq1, hq2⟩
     have hinj : Set.InjOn f (↑(R1_p p) : Set ((Fin 4 → ℕ) × (Fin 4 → ℕ))) := by
-      intro x y _ _ hxy
+      intro x _ y _ hxy
       have ha : x.1 = y.1 := fin4_ext_of_pair hp1
         (congrArg (fun z => z.1.1.1) hxy)
         (congrArg (fun z => z.1.1.2) hxy)
@@ -580,7 +589,7 @@ theorem child1 :
     calc
       Pidx.card ≤ (Finset.univ : Finset ((Fin 4 × Fin 4) × (Fin 4 × Fin 4))).card :=
         Finset.card_filter_le _ _
-      _ = 256 := by decide
+      _ = 256 := by simp [Finset.card_univ, Fintype.card_prod]
   have hR1_nat : R1.card ≤ 256 * E2.card ^ 2 := by
     calc
       R1.card ≤ (Pidx.biUnion R1_p).card := Finset.card_le_card hcover
