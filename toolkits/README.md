@@ -18,3 +18,10 @@ All modules compile cleanly under **Lean 4.36.0 + Mathlib v4.36.0** with **zero 
 3. **`ParametricBlockChordSplit.lean`** (`ParametricBlockChordSplit`): Weighted `L^4` additive energy, weighted convolution Cauchy–Schwarz, block-diameter / chord-length decompositions, and 8-tuple balance equivalence.
 4. **`ThreeMomentDivisorBound.lean`** (`ThreeMomentDivisorBound`) & **`TwoMomentSumDivisorBound.lean`** (`TwoMomentSumDivisorBound`): Generic `divisor_card_le_rpow` (`τ(n) ≪_ε n^ε`), three-moment cross-difference identity, and `M^ε` divisor fiber bounds.
 5. **`Rounds30to32Core.lean`**, **`Rounds33to34Core.lean`**, **`Rounds35to40Core.lean`**: Odd-cube `mod 2^k` injectivity, interval residue count bounds, and same-step / shifted cubic chord sifting identities.
+
+
+### 9. `RatioChordAndGcdBudget.lean` (New in v2)
+- `linear_proj_cubic_diff_identity`: T40 quadratic norm factorization `4 * ((x^3 - y^3) - (x'^3 - y'^3)) = t * (3b(x+x')^2 + 3a(y+y')^2 + (a^3+b^3)t^2)` for general coprime linear projections.
+- `proportional_cubic_diff_identity`, `proportional_step_dvd_four_v`, `proportional_quadratic_factor_eq_div`: T43 proportional-chord factorization `4 * (a(x1^3-y1^3) - b(x2^3-y2^3))` and divisor bounds.
+- `proportional_window_linear_cancel`, `proportional_window_abs_bound`: Exact `B^2` cancellation and `O(BW^2 + W^3)` bound for proportional chords in a short window `[B, B + W]`.
+- `exists_common_divisor_ge_of_gcd_ge`, `sum_filter_dvd_swap`: T46 large-GCD witness extraction and `Finset` divisor-sum swap identity.
